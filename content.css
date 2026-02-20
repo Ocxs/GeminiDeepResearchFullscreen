@@ -18,6 +18,10 @@
   background: #1669cf;
 }
 
+html.gdrf-overlay-open .gdrf-launcher {
+  display: none !important;
+}
+
 #gdrf-overlay {
   position: fixed;
   inset: 0;
@@ -37,6 +41,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
   padding: 14px 24px;
   border-bottom: 1px solid #e4e7eb;
   background: #fff;
@@ -45,11 +53,14 @@
 .gdrf-toolbar h2 {
   margin: 0;
   font-size: 18px;
+  white-space: nowrap;
 }
 
 .gdrf-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
+  justify-content: flex-end;
 }
 
 .gdrf-actions button {
@@ -62,6 +73,8 @@
 
 .gdrf-content {
   flex: 1;
+  position: relative;
+  z-index: 1;
   overflow: auto;
   padding: 24px;
 }
@@ -69,11 +82,53 @@
 .gdrf-content-inner {
   margin: 0 auto;
   width: min(1500px, 96vw);
+  max-width: 100%;
   background: #fff;
   border: 1px solid #e4e7eb;
   border-radius: 12px;
   box-sizing: border-box;
+  overflow: auto;
   padding: 28px;
+}
+
+.gdrf-live-host {
+  min-height: 120px;
+  max-width: 100%;
+}
+
+.gdrf-live-host > * {
+  max-width: 100%;
+}
+
+.gdrf-live-mounted-root {
+  max-width: 100%;
+}
+
+.gdrf-supplement-host {
+  margin-top: 24px;
+  border-top: 1px solid #e4e7eb;
+  padding-top: 18px;
+}
+
+.gdrf-supplement-section {
+  margin-top: 16px;
+}
+
+.gdrf-supplement-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.gdrf-supplement-content {
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.gdrf-neutralized-button,
+.gdrf-neutralized-summary {
+  pointer-events: none !important;
+  cursor: default;
 }
 
 .gdrf-content-inner table {

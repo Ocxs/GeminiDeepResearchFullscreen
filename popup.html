@@ -6,7 +6,7 @@
       body {
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
         margin: 0;
-        width: 260px;
+        width: 280px;
         padding: 14px;
       }
       h3 {
@@ -17,6 +17,10 @@
         margin: 0 0 12px;
         font-size: 13px;
         color: #4a4d52;
+      }
+      .actions {
+        display: grid;
+        gap: 8px;
       }
       button {
         width: 100%;
@@ -29,12 +33,22 @@
         font-weight: 600;
         cursor: pointer;
       }
+      button.secondary {
+        background: #2d7d46;
+      }
+      button.tertiary {
+        background: #6f5aa7;
+      }
     </style>
   </head>
   <body>
     <h3>Gemini 全屏阅读</h3>
-    <p>打开 Gemini 报告页后，点击下面按钮进入全屏阅读模式。</p>
-    <button id="toggle">切换全屏阅读</button>
+    <p>支持全屏查看并导出可分享的 HTML / PDF。</p>
+    <div class="actions">
+      <button id="toggle">切换全屏阅读</button>
+      <button id="export-html" class="secondary">导出 HTML</button>
+      <button id="export-pdf" class="tertiary">导出 PDF</button>
+    </div>
     <script src="popup.js"></script>
   </body>
 </html>
